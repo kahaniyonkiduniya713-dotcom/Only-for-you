@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tata ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(180deg,#ffe6f2,#ffd6ec);
+color:#444;
+}
+
+/* Page indicator */
+.page-number{
+position:fixed;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+background:#ff4f8b;
+color:white;
+padding:6px 10px;
+border-radius:20px;
+font-size:12px;
+z-index:999;
+}
+
+/* Pages */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+opacity:0;
+transform:translateY(20px);
+transition:.6s ease;
+pointer-events:none;
+overflow-y:auto;
+}
+.page.active{
+opacity:1;
+transform:translateY(0);
+pointer-events:auto;
+}
+
+h1{
+font-size:20px;
+color:#ff4f8b;
+margin-bottom:10px;
+font-weight:600;
+}
+
+.btn{
+background:#ff4f8b;
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:30px;
+cursor:pointer;
+margin-top:15px;
+transition:.3s ease;
+}
+.btn:hover{background:#ff2f76;}
+
+/* Floating hearts */
+.float{
+position:absolute;
+font-size:16px;
+animation:rise 14s linear infinite;
+opacity:.5;
+}
+@keyframes rise{
+0%{transform:translateY(100vh);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Envelope */
+.envelope{
+width:300px;height:180px;background:#ff8fb6;
+border-radius:15px;position:relative;overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+.flap{
+position:absolute;width:100%;height:90px;
+background:#ff6fa5;top:0;left:0;
+transform-origin:top;transition:.6s ease;
+}
+.seal{
+position:absolute;top:60px;left:50%;
+transform:translateX(-50%);
+background:white;width:50px;height:50px;
+border-radius:50%;display:flex;
+align-items:center;justify-content:center;
+cursor:pointer;
+}
+.letter{
+position:absolute;bottom:-170px;left:10%;
+width:80%;height:150px;background:white;
+border-radius:10px;padding:15px;
+font-size:14px;
+font-family:Georgia,serif;
+line-height:1.6;
+transition:.7s ease;overflow:auto;
+}
+.envelope.open .flap{transform:rotateX(180deg);}
+.envelope.open .letter{bottom:15px;}
+.envelope.open .seal{display:none;}
+
+/* Proposal */
+.proposal-img{
+max-height:60vh;
+max-width:90%;
+border-radius:15px;
+box-shadow:0 0 20px #ff4f8b;
+animation:softFloat 4s ease-in-out infinite;
+}
+@keyframes softFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+}
+
+#noBtn{transition:all .4s ease;}
+
+/* Gallery Flip Click */
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:10px;
+perspective:1000px;
+}
+
+.memory{
+width:42%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 0.8s ease;
+cursor:pointer;
+}
+
+.memory.flip{
+transform:rotateY(180deg);
+}
+
+.memory img{
+width:100%;
+border-radius:15px;
+box-shadow:0 0 15px #ff4f8b,
+           0 0 25px rgba(255,79,139,.4);
+backface-visibility:hidden;
+}
+
+.back-text{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:12px;
+font-size:13px;
+color:#ff2f76;
+font-family:'Comic Sans MS',cursive;
+transform:rotateY(180deg);
+backface-visibility:hidden;
+box-shadow:0 0 15px #ff4f8b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-number" id="pageNumber">1 / 7</div>
+
+<audio id="music" preload="auto" loop>
+<source src="https://files.catbox.moe/yoxlob.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="float";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(8+Math.random()*6)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+<h1>For My Tata ❤️</h1>
+<button class="btn" onclick="start()">Open</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+<div class="envelope" id="env">
+<div class="flap"></div>
+<div class="seal" onclick="openEnv()">💌</div>
+<div class="letter">
+My Tata ❤️<br><br>
+You are my peace, my smile, my safe place.<br><br>
+I will always choose you.<br><br>
+Forever yours,<br>Nanay 💕
+</div>
+</div>
+<button class="btn" onclick="next(3)">Next</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+<img src="https://i.ibb.co/SpqtSqh/file-00000000376072078b08d9b3df005cfe.png" class="proposal-img">
+<h1>Will You Be Mine Forever? 💍</h1>
+<button class="btn" id="noBtn" onclick="handleNo()">No 😜</button>
+<button class="btn" id="yesBtn" style="display:none;" onclick="next(4)">Yes ❤️</button>
+</div>
+
+<!-- Page 4 Gallery -->
+<div class="page" id="p4">
+<h1>Our Beautiful Memories 💕</h1>
+
+<div class="gallery">
+
+<div class="memory" onclick="this.classList.toggle('flip')">
+<img src="https://i.ibb.co/3YdJLwq2/IMG-20260210-151451.png">
+<div class="back-text">Every moment with you feels magical ✨</div>
+</div>
+
+<div class="memory" onclick="this.classList.toggle('flip')">
+<img src="https://i.ibb.co/fYsy697j/Polish-20260210-151605536.png">
+<div class="back-text">Your smile lights my whole world 💖</div>
+</div>
+
+<div class="memory" onclick="this.classList.toggle('flip')">
+<img src="https://i.ibb.co/fd5LPwWC/file-0000000005a0720881fd4e2cf45eea99-1.png">
+<div class="back-text">With you, silence feels beautiful 🌸</div>
+</div>
+
+<div class="memory" onclick="this.classList.toggle('flip')">
+<img src="https://i.ibb.co/JW1dsZp7/Polish-20260210-165306934.jpg">
+<div class="back-text">Forever begins with you ❤️</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="next(5)">Next</button>
+</div>
+
+<script>
+function updatePageNumber(n){
+document.getElementById("pageNumber").innerText=n+" / 7";
+}
+function start(){
+document.getElementById("music").play();
+next(2);
+}
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+updatePageNumber(n);
+}
+function openEnv(){
+document.getElementById("env").classList.add("open");
+}
+let noClicks=0;
+function handleNo(){
+let btn=document.getElementById("noBtn");
+noClicks++;
+if(noClicks<3){
+btn.style.position="absolute";
+btn.style.left=Math.random()*60+"%";
+btn.style.top=Math.random()*60+"%";
+}else{
+btn.style.display="none";
+document.getElementById("yesBtn").style.display="inline-block";
+}
+}
+</script>
+
+</body>
+</html>
